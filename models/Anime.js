@@ -50,6 +50,42 @@ const episodeVideoMetadataSchema = new mongoose.Schema({
   processingError: String,
 }, { _id: false });
 
+const tmdbEpisodeMetadataSchema = new mongoose.Schema({
+  seasonNumber: Number,
+  episodeNumber: Number,
+  title: String,
+  overview: String,
+  stillPath: String,
+  stillUrl: String,
+  runtime: Number,
+  airDate: String,
+  syncedAt: Date,
+}, { _id: false });
+
+const tmdbMetadataSchema = new mongoose.Schema({
+  id: Number,
+  mediaType: { type: String, enum: ['tv', 'movie'] },
+  verified: { type: Boolean, default: false },
+  matchScore: Number,
+  title: String,
+  originalTitle: String,
+  posterPath: String,
+  posterUrl: String,
+  backdropPath: String,
+  backdropUrl: String,
+  overview: String,
+  genres: [String],
+  rating: Number,
+  releaseDate: String,
+  runtime: Number,
+  numberOfSeasons: Number,
+  numberOfEpisodes: Number,
+  seasonNumber: Number,
+  episodeOffset: { type: Number, default: 0 },
+  matchedAt: Date,
+  lastSyncedAt: Date,
+}, { _id: false });
+
 // Episode schema (per-episode data)
 const episodeSchema = new mongoose.Schema({
   episodeNumber: { type: Number, required: true, index: true },
@@ -57,6 +93,7 @@ const episodeSchema = new mongoose.Schema({
   episodeTitle: { type: String, default: '' },
   thumbnail: { type: String, default: '' },
   thumbnailMetadata: { type: imageMetadataSchema, default: null },
+  tmdb: { type: tmdbEpisodeMetadataSchema, default: null },
   views: { type: Number, default: 0 },
   introStart: { type: Number, default: 0 },
   introEnd: { type: Number, default: 90 },
@@ -70,6 +107,8 @@ const episodeSchema = new mongoose.Schema({
 // Main Anime schema
 const animeSchema = new mongoose.Schema({
   clientId: { type: Number, index: true },
+  aniListId: { type: Number, index: true, sparse: true },
+  tmdb: { type: tmdbMetadataSchema, default: null },
 
   // Content type: keeps existing anime behavior but enables Movies.
   //  - 'anime' (default): current show/series model
@@ -133,6 +172,7 @@ const animeSchema = new mongoose.Schema({
 
 // Performance indexes for instant querying and sorting
 animeSchema.index({ createdAt: -1 });
+animeSchema.index({ 'tmdb.id': 1 }, { sparse: true });
 animeSchema.index({ featured: 1, createdAt: -1 });
 animeSchema.index({ trending: 1, createdAt: -1 });
 animeSchema.index({ status: 1 });

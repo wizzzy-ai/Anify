@@ -458,6 +458,9 @@
                             <button onclick="navigate('browse')" class="nav-link" data-nav="browse">
                                 <i data-lucide="compass" class="w-4 h-4 mr-1"></i> Browse
                             </button>
+                            <button onclick="navigate('tags')" class="nav-link" data-nav="tags">
+                                <i data-lucide="tags" class="w-4 h-4 mr-1"></i> Tags
+                            </button>
                             <button onclick="navigate('movies')" class="nav-link" data-nav="movies">
                                 <i data-lucide="film" class="w-4 h-4 mr-1"></i> Movies
                             </button>
@@ -682,8 +685,24 @@
                         </span>
                     </button>
 
+                    <button onclick="navigate('tags'); toggleMobileMenu()" class="anime-menu-item" data-nav="tags"
+                        style="--item-index: 5" aria-label="Go to Tags" title="Tags">
+                        <span class="anime-item-pip" aria-hidden="true"></span>
+                        <span class="anime-item-icon-box"><i data-lucide="tags" class="w-4 h-4"></i></span>
+                        <div class="anime-item-text-group">
+                            <span class="anime-item-title">TAGS</span>
+                            <span class="anime-item-kanji">タグ</span>
+                        </div>
+                        <span class="anime-item-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" class="w-3.5 h-3.5">
+                                <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </button>
+
                     <button onclick="showDiscoveryHub(); toggleMobileMenu()"
-                        class="anime-menu-item anime-menu-item-surprise" style="--item-index: 5"
+                        class="anime-menu-item anime-menu-item-surprise" style="--item-index: 6"
                         aria-label="Surprise Me" title="Surprise Me">
                         <span class="anime-item-pip" aria-hidden="true"></span>
                         <span class="anime-item-icon-box"><i data-lucide="dices" class="w-4 h-4"></i></span>
@@ -1188,6 +1207,8 @@
     <!-- Critical scripts for initial render -->
     <script src="js/storage/storageService.js" defer></script>
     <script src="js/auth/authService.js" defer></script>
+    <script src="js/services/aniListService.js" defer></script>
+    <script src="js/services/tmdbService.js" defer></script>
     <script src="script.js" defer></script>
     
     <!-- Deferred scripts for enhanced functionality -->

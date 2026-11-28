@@ -37,6 +37,8 @@ import PlatformSettings from './models/PlatformSettings.js';
 import Announcement from './models/Announcement.js';
 import Donation from './Donation.js';
 import Collection from './models/Collection.js';
+import aniListRoutes from './routes/aniListRoutes.js';
+import tmdbRoutes from './routes/tmdbRoutes.js';
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
 import crypto from 'crypto';
@@ -142,6 +144,8 @@ app.use('/api', async (req, res, next) => {
   next();
 });
 
+app.use('/api/anilist', aniListRoutes);
+app.use('/api/tmdb', tmdbRoutes);
 // Set Content Security Policy header
 app.use((req, res, next) => {
   res.setHeader('Content-Security-Policy', "default-src 'self' 'unsafe-inline' 'unsafe-eval' https: http: ws: wss: data: blob:; connect-src 'self' https: http: ws: wss: localhost 127.0.0.1; img-src 'self' https: http: data: blob:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: http:;");
@@ -606,6 +610,7 @@ function normalizeAnime(anime) {
       episodeNumber: e.episodeNumber,
       episodeTitle: e.episodeTitle || '',
       thumbnail: e.thumbnail || '',
+      tmdb: e.tmdb || null,
       views: Number(e.views) || 0,
       introStart: e.introStart,
       introEnd: e.introEnd,
@@ -1843,9 +1848,20 @@ app.get('/api/anime', async (req, res) => {
       id: a.clientId || a.id || a._id?.toString(),
       title: a.title,
       titleJp: a.titleJp,
+      aniListId: a.aniListId,
       image: a.image,
       poster: a.poster,
       banner: a.banner,
+      tmdb: a.tmdb ? {
+        id: a.tmdb.id,
+        mediaType: a.tmdb.mediaType,
+        verified: a.tmdb.verified,
+        posterPath: a.tmdb.posterPath,
+        posterUrl: a.tmdb.posterUrl,
+        backdropPath: a.tmdb.backdropPath,
+        backdropUrl: a.tmdb.backdropUrl,
+        runtime: a.tmdb.runtime,
+      } : null,
       genres: a.genres,
       episodes: a.episodes,
       premium: a.premium,

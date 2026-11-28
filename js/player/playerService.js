@@ -95,12 +95,18 @@
 
             const epNum = Number(video.dataset.episodeNumber || 1);
             const epObj = global.getEpisodeObject?.(anime, epNum);
+            const tmdbEpisode = global.getTmdbEpisodeMetadata?.(anime, epNum);
+            const tmdb = anime.tmdb?.verified ? anime.tmdb : null;
             
-            // Priority: Episode Thumbnail -> Anime Banner -> Anime Image
-            const posterUrl = ensureHttps(epObj?.thumbnail || anime.banner || anime.image || '');
+            // TMDB supplies artwork only; playback still comes from Anify sources.
+            const posterUrl = ensureHttps(
+                epObj?.thumbnail || tmdbEpisode?.stillUrl || anime.banner || anime.image ||
+                tmdb?.backdropUrl || tmdb?.posterUrl || ''
+            );
             if (posterUrl) {
                 video.setAttribute('poster', posterUrl);
             }
+            global.loadTmdbEpisodeMetadata?.(anime, epNum);
             this.updateViewCountDisplay();
         },
 
